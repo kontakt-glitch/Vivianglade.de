@@ -109,6 +109,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .field .go{font-size:22px}
 .f-m .dot{background:var(--lav);color:var(--on-payne)}.f-v .dot{background:var(--sun)}.f-t .dot{background:var(--sky)}.f-p .dot{background:var(--payne);color:var(--on-payne)}
 .c-p .num i{background:var(--payne)}.c-p{background:linear-gradient(var(--grey-2),var(--paper) 70%)}
+.flips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}@media (max-width:760px){.flips{grid-template-columns:repeat(2,minmax(0,1fr))}}.flips figure{margin:0}.flips img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;border:2px solid var(--ink)}.flips figcaption{font-size:14px;color:var(--ink-soft);margin-top:6px}
 .paint{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:36px;align-items:start}
 @media (max-width:860px){.paint{grid-template-columns:1fr;gap:24px}}
 .canvases{display:grid;grid-template-columns:1.4fr 1fr;gap:14px;align-items:end}
@@ -321,6 +322,12 @@ details p{margin-top:8px;max-width:75ch}
           <div><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 11h18v12H13l-6 5v-5H5z"/><path d="M27 15h8v12h-2v5l-6-5h-8v-4"/></svg><h3>Gemeinsame Sprache</h3><p>Unterschiedliche Sichtweisen bekommen ein Bild, über das man reden kann.</p></div>
           <div><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="14" width="30" height="20" rx="3"/><path d="M15 14v-4h10v4M5 22h30"/></svg><h3>Eigene Werkzeuge</h3><p>Alle gehen mit einfachen Bildmitteln raus, die im Alltag funktionieren.</p></div>
         </div>
+        <div class="flips">
+          <figure><img src="img/flip-kirche-fuer-mich.jpg" alt="Flipchart aus einem Workshop: Kirche ist für mich … mit Antworten der Teilnehmenden" loading="lazy"><figcaption>Flipchart, von der Gruppe gefüllt</figcaption></figure>
+          <figure><img src="img/flip-schatzkiste.jpg" alt="Flipchart mit gezeichneter Schatzkiste: Was kannst du Kindern bieten? Rundherum Antworten der Teilnehmenden" loading="lazy"><figcaption>Schatzkiste: Was bringst du mit?</figcaption></figure>
+          <figure><img src="img/flip-mit-wem.jpg" alt="Flipchart: Mit wem kannst du gut? Vier gezeichnete Figuren für Altersgruppen zum Punkten" loading="lazy"><figcaption>Punkten statt reden</figcaption></figure>
+          <figure><img src="img/flip-mav.jpg" alt="Graphic Recording auf Plakatwand bei einer Tagung der Mitarbeitervertretung" loading="lazy"><figcaption>Graphic Recording live</figcaption></figure>
+        </div>
         <div class="formats">
           <div><b>Impuls</b><span>Kurzformat für Teamsitzung oder Fachtag</span></div>
           <div><b>Workshop</b><span>Halber oder ganzer Tag, vor Ort oder online</span></div>
@@ -373,7 +380,7 @@ details p{margin-top:8px;max-width:75ch}
         <p>Ich übersetze Vorträge, Diskussionen und Veränderungen in Bilder, die man versteht und behält. Live auf Flipchart und Papierwand oder danach als ausgearbeitete Illustration. Ich zeichne für euch, ihr bleibt bei euren Inhalten.</p>
       </div>
       <div class="feature">
-        <img src="img/einfach-klar.jpg" alt="Sketchnote Einfach. Klar. Gezeichnet.: von zu komplex über visuelle Übersetzung zum Werkzeugkoffer für alle verständlich" data-lb="2" loading="lazy">
+        <img src="img/einfach-klar.jpg" alt="Sketchnote Einfach. Klar. Gezeichnet.: von zu komplex über visuelle Übersetzung zum Werkzeugkoffer für alle verständlich" data-lb="20" loading="lazy">
         <div class="stack">
           <h3>Einfach. Klar. Gezeichnet.</h3>
           <dl>
@@ -545,6 +552,24 @@ details p{margin-top:8px;max-width:75ch}
   var W=[
     ["acryl-tuer","f","Die Tür in der Wand","Acryl auf Leinwand. Die Figur hat sich die Tür in die graue Wand selbst gemalt."],
     ["acryl-stille-nacht","f","Stille Nacht","Acryl auf Leinwand."],
+    ["sketch-das-bekommst-du","v","Das bekommst du","Visueller Lebenslauf als Sketchnote."],
+    ["flip-kirche-fuer-mich","t","Kirche ist für mich …","Flipchart aus einem Team-Workshop, von der Gruppe gefüllt."],
+    ["flip-schatzkiste","t","Was kannst du Kindern bieten?","Schatzkiste als Fragebild im Teamer-Kickoff."],
+    ["flip-mit-wem","t","Mit wem kannst du gut?","Flipchart zum Punkten: Altersgruppen als Figuren."],
+    ["flip-kickoff","t","Kirche für Kids – Teamer-Kickoff","Titel-Flipchart."],
+    ["flip-mav","t","Graphic Recording MAV","Live gezeichnet bei einer Tagung."],
+    ["sketch-zuhausekirche","t","Zuhausekirchen-Sonntag","Konzeptskizze: vor Ort, zu Hause, Interaktion."],
+    ["sketch-solidaritaet","v","Solidarität als Opposition","Ein Gedanke, ein Bild."],
+    ["sketch-kurz-ueben","v","Kurz Zeit – kurz üben","Figuren für Lernmaterial im Chor."],
+    ["tusche-kopf","f","Was so im Kopf rumgeht …","Tusche, Skizzenbuch."],
+    ["tusche-besen","f","Kehren","Tusche, nass in nass."],
+    ["aquarell-huette","f","Hütte im Abendlicht","Aquarell und Fineliner."],
+    ["aquarell-lila-baum","f","Lila Baum","Aquarell."],
+    ["marker-herbstwald","f","Herbstwald","Acrylmarker."],
+    ["marker-baum","f","Zwei Bäume","Acrylmarker."],
+    ["marker-lichterkette","f","Lichterkette","Acrylmarker."],
+    ["marker-mauerblumen","f","Mauerblümchen","Acrylmarker."],
+    ["marker-banane","f","Banane und Trauben","Acrylmarker."],
     ["einfach-klar","v","Einfach. Klar. Gezeichnet.","Erklärbild: vom komplexen Thema zum Bild für alle."],
     ["umzug","v","Umzug nach Grünhöfe","Erklärbild in Leichter Sprache: ein Ablauf Schritt für Schritt."],
     ["ngl","t","Neues geistliches Lied","Mindmap: Stile, Merkmale und Menschen eines großen Themas auf zwei Seiten."],
