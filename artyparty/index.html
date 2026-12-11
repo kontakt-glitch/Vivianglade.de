@@ -125,6 +125,16 @@ footer details p{margin-top:8px;color:#d5e2ec}
 @media(max-width:819px){.easy{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:26px -22px 0;padding:0 22px 10px;scrollbar-width:none}.easy::-webkit-scrollbar{display:none}.ez{flex:0 0 78%;scroll-snap-align:start;min-height:250px}}
 .big1{margin-top:26px;font:800 clamp(24px,4vw,34px)/1.15 var(--h)}
 :focus-visible{outline:4px solid var(--b);outline-offset:3px}
+.apf{margin-top:22px;display:grid;gap:14px;max-width:820px}
+.apf-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.apf label{display:grid;gap:6px;font:700 15px var(--text,inherit);color:#fff}
+.apf small{font-weight:400;opacity:.8}
+.apf input,.apf select,.apf textarea{width:100%;min-height:48px;padding:10px 14px;border:2px solid #fff;border-radius:14px;background:#fff;color:#102D43;font:500 17px var(--text,inherit)}
+.apf textarea{min-height:110px;resize:vertical}
+.apf input:focus,.apf select:focus,.apf textarea:focus{outline:3px solid var(--y,#FFC928);outline-offset:2px}
+.apf-hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.apf-status{min-height:1.4em;font:700 18px var(--text,inherit);color:var(--y,#FFC928)}
+.apf-status a{color:#fff}
 </style>
 </head>
 <body>
@@ -282,11 +292,30 @@ footer details p{margin-top:8px;color:#d5e2ec}
   <p class="kick">Lust<i>?</i></p>
   <h2>Schreib mir<i>.</i></h2>
   <p class="sub">Sag mir: Wann, wo, wie viele Leute, welche Erlebniswelt – und ob ihr eigenes Material habt.</p>
+  <form id="ap-form" class="apf" novalidate>
+   <div class="apf-g">
+    <label>Dein Name*<input name="name" autocomplete="name" required maxlength="120"></label>
+    <label>E-Mail*<input name="email" type="email" autocomplete="email" required maxlength="200"></label>
+    <label>Telefon <small>(wenn du magst)</small><input name="telefon" type="tel" autocomplete="tel" maxlength="60"></label>
+    <label>Format<select name="format"><option value="">Weiß ich noch nicht</option><option>PRIVATE</option><option>OFFENER TERMIN</option><option>TOGETHER</option><option>Team-Event</option></select></label>
+    <label>Erlebniswelt<select name="erlebniswelt"><option value="">Überrasch mich</option><option>FREESTYLE</option><option>STYLE</option><option>STORY</option></select></label>
+    <label>Wunschtermin<input name="wunschtermin" maxlength="200" placeholder="z. B. Freitag abends im Januar"></label>
+    <label>Wie viele Leute?<input name="personen" maxlength="60" inputmode="numeric"></label>
+    <label>Wo?<input name="ort" maxlength="200" placeholder="bei uns zu Hause, im Büro, bei dir …"></label>
+    <label>Material<select name="material"><option value="">Bringst du mit</option><option>Haben wir selbst</option></select></label>
+   </div>
+   <label>Noch was?<textarea name="nachricht" rows="4" maxlength="4000" placeholder="Anlass, Ideen, Fragen – alles rein."></textarea></label>
+   <label class="apf-hp" aria-hidden="true">Bitte leer lassen<input name="website" tabindex="-1" autocomplete="off"></label>
+   <p class="note" style="color:#d5e2ec">Deine Angaben landen direkt bei mir und ich nutze sie nur, um dir zu antworten. Mehr dazu im <a href="https://vivianglade.de/#datenschutz" style="color:#fff">Datenschutz</a>.</p>
+   <div class="btns"><button class="btn y" type="submit">Anfrage abschicken</button></div>
+   <p id="ap-status" class="apf-status" role="status" aria-live="polite"></p>
+  </form>
+  <p class="sub" style="margin-top:26px">Lieber direkt? Geht auch:</p>
   <div class="btns">
    <a class="btn y" href="mailto:kontakt@vivianglade.de?subject=ARTY%20PARTY!%20Anfrage&amp;body=Hallo%20Vivi%2C%0A%0Aich%20m%C3%B6chte%20eine%20ARTY%20PARTY!%20anfragen.%0A%0AFormat%20(PRIVATE%20%2F%20OFFENER%20TERMIN%20%2F%20TOGETHER)%3A%0AWunschtermin%3A%0AOrt%3A%0AAnzahl%20G%C3%A4ste%3A%0AErlebniswelt%20(FREESTYLE%20%2F%20STYLE%20%2F%20STORY)%3A%0AMaterial%20(bringst%20du%20mit%20%2F%20haben%20wir%20selbst)%3A%0A%0AViele%20Gr%C3%BC%C3%9Fe">Per E-Mail anfragen</a>
    <a class="btn s" style="background:transparent;color:#fff;border-color:#fff" href="https://wa.me/4915227153259?text=Hallo%20Vivi%2C%20ich%20h%C3%A4tte%20Lust%20auf%20eine%20ARTY%20PARTY!%20%F0%9F%8E%A8">Per WhatsApp</a>
   </div>
-  <p class="note" style="color:#d5e2ec">Die Buttons öffnen dein E-Mail-Programm oder WhatsApp mit einer vorbereiteten Nachricht. Erst wenn du sie abschickst, kommt sie bei mir an.</p>
+  <p class="note" style="color:#d5e2ec">Die zwei Buttons öffnen dein E-Mail-Programm oder WhatsApp mit einer vorbereiteten Nachricht.</p>
  </div>
 </section>
 
@@ -305,6 +334,37 @@ if(!('IntersectionObserver' in window)){st.classList.remove('off');return}
 var hv=true,av=false;function u(){st.classList.toggle('off',hv||av)}
 new IntersectionObserver(function(e){hv=e[0].isIntersecting||e[0].boundingClientRect.top>0;u()}).observe(h);
 new IntersectionObserver(function(e){av=e[0].isIntersecting;u()}).observe(a);})();
+</script>
+<script>
+(function(){
+ var f=document.getElementById("ap-form"); if(!f) return;
+ var st=document.getElementById("ap-status");
+ var URL="https://sipnbjwvswcgkcbbgvic.supabase.co/rest/v1/rpc/anfrage_einreichen";
+ var KEY="sb_publishable_x4eT52OP7JBn5U-CdiZiAw_-2ZBJvHH";
+ function v(n){var e=f.elements[n];return e?String(e.value||"").trim():"";}
+ function mailFallback(){
+  var body="Name: "+v("name")+"\nE-Mail: "+v("email")+"\nTelefon: "+v("telefon")+"\nFormat: "+v("format")+"\nErlebniswelt: "+v("erlebniswelt")+"\nWunschtermin: "+v("wunschtermin")+"\nPersonen: "+v("personen")+"\nOrt: "+v("ort")+"\nMaterial: "+(v("material")||"Bringst du mit")+"\n\n"+v("nachricht");
+  return "mailto:kontakt@vivianglade.de?subject="+encodeURIComponent("ARTY PARTY! Anfrage")+"&body="+encodeURIComponent(body);
+ }
+ f.addEventListener("submit",function(ev){
+  ev.preventDefault();
+  if(v("name").length<2){st.textContent="Wie heißt du?";f.elements.name.focus();return;}
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v("email"))){st.textContent="Die E-Mail-Adresse sieht noch nicht ganz richtig aus.";f.elements.email.focus();return;}
+  var btn=f.querySelector("button[type=submit]"); btn.disabled=true; st.textContent="Wird verschickt …";
+  fetch(URL,{method:"POST",headers:{"Content-Type":"application/json","apikey":KEY,"Authorization":"Bearer "+KEY},body:JSON.stringify({
+   p_name:v("name"),p_email:v("email"),p_telefon:v("telefon"),p_format:v("format"),p_erlebniswelt:v("erlebniswelt"),
+   p_wunschtermin:v("wunschtermin"),p_personen:v("personen"),p_ort:v("ort"),p_material:v("material")||"Bringst du mit",
+   p_nachricht:v("nachricht"),p_quelle:location.href.slice(0,300),p_angebot:"ARTY PARTY!",p_honig:v("website")})})
+  .then(function(r){return r.json().catch(function(){return {ok:false};});})
+  .then(function(d){
+   if(d&&d.ok){f.reset();st.textContent="Angekommen! Ich melde mich bei dir.";}
+   else if(d&&d.fehler==="zu_viele"){st.innerHTML='Gerade kommen sehr viele Anfragen an. Schick mir deine bitte <a href="'+mailFallback()+'">per E-Mail</a>.';}
+   else{st.innerHTML='Das hat nicht geklappt. Schick mir deine Anfrage bitte <a href="'+mailFallback()+'">per E-Mail</a> – sie ist schon vorbereitet.';}
+  })
+  .catch(function(){st.innerHTML='Das hat nicht geklappt. Schick mir deine Anfrage bitte <a href="'+mailFallback()+'">per E-Mail</a> – sie ist schon vorbereitet.';})
+  .finally(function(){btn.disabled=false;});
+ });
+})();
 </script>
 </body>
 </html>
