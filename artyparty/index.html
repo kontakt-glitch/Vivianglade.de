@@ -88,7 +88,7 @@ footer .logo{font-size:56px}
 footer details{margin-top:12px}
 footer summary{cursor:pointer;font-weight:600}
 footer details p{margin-top:8px;color:#d5e2ec}
-.sticky{position:fixed;left:12px;right:12px;bottom:12px;display:none;z-index:9}
+.sticky{position:fixed;left:12px;right:12px;bottom:12px;display:none;z-index:9;transition:transform .25s,opacity .25s}.sticky.off{transform:translateY(120%);opacity:0;pointer-events:none}
 .sticky .btn{width:100%;justify-content:center;box-shadow:0 8px 24px rgba(16,45,67,.35)}
 @media(max-width:640px){.sticky{display:block}footer{padding-bottom:110px}}
 
@@ -102,6 +102,18 @@ footer details p{margin-top:8px;color:#d5e2ec}
 .swipe{display:none;margin-top:10px;font:800 14px var(--h);letter-spacing:1px;opacity:.7}
 .biz{border:3px dashed var(--n);border-radius:24px;padding:26px;margin-top:10px;display:grid;gap:10px}
 .biz b{font:800 30px/1.05 var(--h)}
+
+.hero{padding:0;position:relative}
+.himg{height:min(44vh,620px);background:url(../img/arty-party-aquarell.jpg) 30% 40%/cover}
+.hcard{position:relative;margin-top:-60px;background:#fff;border-radius:28px;padding:26px 24px 28px;box-shadow:0 14px 40px rgba(16,45,67,.22);max-width:720px}
+.hcard .logo{font-size:clamp(58px,13vw,120px)}
+@media(min-width:900px){.himg{height:560px}.hcard{margin-top:-180px;padding:40px 44px}}
+/* weniger Kästen */
+.step{border:0;border-top:3px solid var(--y);border-radius:0;padding:22px 4px 0}
+.faq details{border:0;border-bottom:2px solid var(--l);border-radius:0;padding:16px 2px}
+.faq summary:after{color:var(--n)}
+.wd:first-child{border:0;background:#F3F6F8}
+.biz{border:0;border-left:6px solid var(--y);border-radius:0;padding:6px 0 6px 20px}
 :focus-visible{outline:4px solid var(--b);outline-offset:3px}
 </style>
 </head>
@@ -110,18 +122,20 @@ footer details p{margin-top:8px;color:#d5e2ec}
 <div class="w top"><a href="https://vivianglade.de/">Vivian Glade · Vivis View</a><a href="#preise">Preise</a></div>
 
 <header class="hero">
+ <div class="himg" role="img" aria-label="Aquarell von Vivian Glade: feiernde Menschen unter einer bunten Girlande"></div>
  <div class="w">
-  <p class="kick">Neu in Bremerhaven</p>
-  <h1 class="logo" style="margin-top:10px"><i>ART</i>Y PARTY<i>!</i></h1>
-  <p class="lead">Du lädst ein.<br>Ich bring euch auf Ideen.</p>
-  <p class="sub">Deine Leute. Dein Zuhause. Eure Kreativparty.</p>
-  <p class="claim">Welt aus. Kopfkino an.</p>
-  <div class="btns">
-   <a class="btn p" href="#anfragen">Party anfragen</a>
-   <a class="btn s" href="#gutschein">Gutschein verschenken</a>
+  <div class="hcard">
+   <p class="kick">Neu in Bremerhaven</p>
+   <h1 class="logo" style="margin-top:8px"><i>ART</i>Y PARTY<i>!</i></h1>
+   <p class="lead">Du lädst ein.<br>Ich bring euch auf Ideen.</p>
+   <p class="sub">Deine Leute. Dein Zuhause. Eure Kreativparty.</p>
+   <p class="claim">Welt aus. Kopfkino an.</p>
+   <div class="btns">
+    <a class="btn p" href="#anfragen">Party anfragen</a>
+    <a class="btn s" href="#gutschein">Gutschein verschenken</a>
+   </div>
   </div>
  </div>
- <div class="img" role="img" aria-label="Aquarell von Vivian Glade: feiernde Menschen unter einer bunten Girlande"></div>
 </header>
 
 <section class="dark">
@@ -159,7 +173,7 @@ footer details p{margin-top:8px;color:#d5e2ec}
    <p class="lead" style="font-size:clamp(24px,4vw,36px)">Das ist ein Ausflug. In dein Kopfkino.</p>
    <p class="sub">Talent? Überbewertet. Vorkenntnisse? Nicht nötig. Hinterher aufhängen? Musst du nicht.<br><br>Verliebt in den Aquarellkasten? Darfst du kaufen. Eigenes Zeug dabei? 10 € weniger pro Person.</p>
   </div>
-  <div class="ph" role="img" aria-label="Hände mit Stiften über einem Tisch voller Farben" style="background-image:url(../img/gruppe-leinwand.jpg)"></div>
+  <div class="ph" role="img" aria-label="Vivian Glade guckt grinsend hinter einer Aquarellkarte hervor" style="background-image:url(../img/v-karte.jpg);background-position:center 30%"></div>
  </div>
 </section>
 
@@ -258,6 +272,13 @@ footer details p{margin-top:8px;color:#d5e2ec}
  </div>
 </footer>
 
-<div class="sticky"><a class="btn p" href="#anfragen">ARTY PARTY! anfragen</a></div>
+<div class="sticky off" id="st"><a class="btn p" href="#anfragen">ARTY PARTY! anfragen</a></div>
+<script>
+(function(){var st=document.getElementById('st'),h=document.querySelector('.hcard .btns'),a=document.getElementById('anfragen');
+if(!('IntersectionObserver' in window)){st.classList.remove('off');return}
+var hv=true,av=false;function u(){st.classList.toggle('off',hv||av)}
+new IntersectionObserver(function(e){hv=e[0].isIntersecting||e[0].boundingClientRect.top>0;u()}).observe(h);
+new IntersectionObserver(function(e){av=e[0].isIntersecting;u()}).observe(a);})();
+</script>
 </body>
 </html>
