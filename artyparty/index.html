@@ -135,6 +135,15 @@ footer details p{margin-top:8px;color:#d5e2ec}
 .apf-hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
 .apf-status{min-height:1.4em;font:700 18px var(--text,inherit);color:var(--y,#FFC928)}
 .apf-status a{color:#fff}
+
+.cal{margin-top:28px;display:grid;gap:22px}
+.cal-w h3{font:800 20px var(--h);letter-spacing:2px;text-transform:uppercase;color:var(--g);margin-bottom:10px}
+.cal-d{display:grid;grid-template-columns:118px 1fr;gap:12px;align-items:center;padding:12px 0;border-bottom:2px solid var(--l)}
+.cal-d b{font:800 22px/1.1 var(--h)}.cal-d small{display:block;font:600 15px var(--t);color:var(--g)}
+.cal-s{display:flex;flex-wrap:wrap;gap:10px}
+.slot{font:800 18px var(--h);color:var(--n);background:#fff;border:3px solid var(--n);border-radius:999px;padding:10px 18px;min-height:48px;cursor:pointer}
+.slot:hover,.slot[aria-pressed=true]{background:var(--y);border-color:var(--y)}
+.slot span{font:600 14px var(--t);margin-left:6px}
 </style>
 </head>
 <body>
@@ -174,7 +183,7 @@ footer details p{margin-top:8px;color:#d5e2ec}
    <p class="note" style="color:var(--n)">Begrenztes Einführungsangebot für die ersten Premiere-Runden. Termin und Ort machen wir persönlich aus; bei euch zuhause können Anfahrtskosten dazukommen, die sag ich vorher. Die reguläre PRIVATE-Party (2 Stunden, freie Wahl der Erlebniswelt) bleibt bei 59 € pro Gast.</p>
    <div class="btns">
     <a class="btn p" href="https://vivisart.de/shop/p/arty-party-premiere">Platz buchen · 39 €</a>
-    <a class="btn s" href="#anfragen">Premiere-Runde anfragen</a>
+    <a class="btn s" href="#termine">Termin wählen</a>
    </div>
   </div>
  </div>
@@ -309,6 +318,16 @@ footer details p{margin-top:8px;color:#d5e2ec}
  </div>
 </section>
 
+<section id="termine">
+ <div class="w">
+  <p class="kick">Wann passt’s<i>?</i></p>
+  <h2>Termin wählen<i>.</i></h2>
+  <p class="sub">Tipp auf eine Uhrzeit – ich trag sie dir unten in die Anfrage ein. Jede Runde dauert 90 Minuten (PREMIERE) oder 2 Stunden. Ich bestätige dir den Termin persönlich.</p>
+  <div class="cal" id="cal"></div>
+  <p class="note">Später im Januar oder ein anderer Tag? Schreib einfach deinen Wunsch ins Formular.</p>
+ </div>
+</section>
+
 <section class="dark" id="anfragen">
  <div class="w">
   <p class="kick">Lust<i>?</i></p>
@@ -385,6 +404,42 @@ new IntersectionObserver(function(e){av=e[0].isIntersecting;u()}).observe(a);})(
   })
   .catch(function(){st.innerHTML='Das hat nicht geklappt. Schick mir deine Anfrage bitte <a href="'+mailFallback()+'">per E-Mail</a> – sie ist schon vorbereitet.';})
   .finally(function(){btn.disabled=false;});
+ });
+})();
+</script>
+<script>
+(function(){
+ // Stand 16.12.2026 – abgeglichen mit Nextcloud-Kalender und ARTY-PARTY!-Master. Format: [Datum, [Uhrzeiten]]
+ var T=[["2026-12-18",["10:00","19:00"]],["2026-12-19",["10:00"]],["2026-12-27",["10:00","15:00"]],["2026-12-28",["10:00"]],["2026-12-29",["10:00"]],["2027-01-05",["10:00"]],["2027-01-06",["10:00","19:00"]],["2027-01-07",["10:00"]],["2027-01-08",["10:00","19:00"]]];
+ var cal=document.getElementById("cal");if(!cal)return;
+ var heute=new Date();heute.setHours(0,0,0,0);
+ var WT=["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"],MO=["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
+ var grp={};
+ T.forEach(function(t){var d=new Date(t[0]+"T00:00:00");if(d<=heute)return;var k=MO[d.getMonth()]+" "+d.getFullYear();(grp[k]=grp[k]||[]).push([d,t[1]]);});
+ var keys=Object.keys(grp);
+ if(!keys.length){cal.innerHTML='<p class="sub">Gerade sind alle Termine vergeben. Schreib mir deinen Wunsch – ich finde was.</p>';return;}
+ keys.forEach(function(k){
+  var w=document.createElement("div");w.className="cal-w";w.innerHTML="<h3>"+k+"</h3>";
+  grp[k].forEach(function(x){
+   var d=x[0],lab=WT[d.getDay()]+", "+d.getDate()+". "+MO[d.getMonth()];
+   var row=document.createElement("div");row.className="cal-d";
+   row.innerHTML="<div><b>"+d.getDate()+". "+MO[d.getMonth()].slice(0,3)+".</b><small>"+WT[d.getDay()]+"</small></div>";
+   var sl=document.createElement("div");sl.className="cal-s";
+   x[1].forEach(function(u){
+    var b=document.createElement("button");b.type="button";b.className="slot";b.setAttribute("aria-pressed","false");
+    b.innerHTML=u+" Uhr<span>"+(parseInt(u,10)<12?"vormittags":parseInt(u,10)<18?"nachmittags":"abends")+"</span>";
+    b.onclick=function(){
+     document.querySelectorAll(".slot").forEach(function(o){o.setAttribute("aria-pressed","false")});
+     b.setAttribute("aria-pressed","true");
+     var f=document.querySelector('[name="wunschtermin"]');if(f)f.value=lab+", "+u+" Uhr";
+     var a=document.getElementById("anfragen");if(a)a.scrollIntoView({behavior:"smooth"});
+     setTimeout(function(){if(f)f.focus({preventScroll:true})},600);
+    };
+    sl.appendChild(b);
+   });
+   row.appendChild(sl);w.appendChild(row);
+  });
+  cal.appendChild(w);
  });
 })();
 </script>
